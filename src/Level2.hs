@@ -125,6 +125,4 @@ newtype PairReaderList e p a = PairReaderList
   { getPairReaderList :: [e -> (p, a)] }
 
 instance Functor (PairReaderList e p) where
-  fmap f p = case getPairReaderList p of
-    [] -> PairReaderList[]
-    x : xs -> PairReaderList((\e -> let (w, t) = x e in (w, f t)) : (getPairReaderList (fmap f (PairReaderList xs))))
+  fmap f (PairReaderList xs) = PairReaderList (map (fmap (fmap f)) xs)
